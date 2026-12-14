@@ -1,0 +1,161 @@
+:root{
+  --ink:#15100B; --teak:#2A1A10; --paper:#F6EFE2; --cream:#FBF6EC;
+  --copper:#D2693A; --copper-deep:#8E3F1E; --stone:#D8CBB6;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px;touch-action:manipulation;-webkit-text-size-adjust:100%;overflow-x:hidden}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font:400 1.0625rem/1.55 "DM Sans",system-ui,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+h1,h2,h3,.brand,.call,.strip-track,.score b{
+  font-family:"Bebas Neue","Arial Narrow",Impact,sans-serif;font-weight:400;letter-spacing:.01em}
+p{margin:0}
+a{color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.small{font-size:.82rem;line-height:1.5;opacity:.72}
+.light{color:var(--paper)}
+
+/* header */
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
+  padding:0 clamp(16px,4vw,44px);height:62px;background:var(--ink);color:var(--paper);
+  border-bottom:1px solid rgba(246,239,226,.16)}
+.brand{font-size:1.5rem;line-height:1;text-decoration:none;letter-spacing:.04em}
+.brand span{color:var(--copper);padding:0 .15em}
+.menu-btn,.close{font:500 .78rem/1 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.08em;
+  background:none;border:1px solid currentColor;color:inherit;padding:.7rem .9rem;cursor:pointer}
+.menu-btn:hover,.close:hover{background:var(--copper);border-color:var(--copper);color:var(--ink)}
+:focus-visible{outline:2px solid var(--copper);outline-offset:3px}
+
+/* menu sheet */
+.sheet{border:0;padding:0;margin:0;width:100%;max-width:none;height:100dvh;max-height:none;
+  background:var(--ink);color:var(--paper)}
+.sheet::backdrop{background:rgba(21,16,11,.7)}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;height:62px;
+  padding:0 clamp(16px,4vw,44px);border-bottom:1px solid rgba(246,239,226,.16);font:500 .8rem "JetBrains Mono",monospace;letter-spacing:.08em}
+.sheet nav{display:flex;flex-direction:column;padding:1rem clamp(16px,4vw,44px)}
+.sheet nav a{display:flex;align-items:baseline;gap:1rem;text-decoration:none;
+  font:400 clamp(2.6rem,11vw,6rem)/1.05 "Bebas Neue",sans-serif;letter-spacing:.02em;
+  padding:.5rem 0;border-bottom:1px solid rgba(246,239,226,.16)}
+.sheet nav a b{font:500 .8rem "JetBrains Mono",monospace;color:var(--copper);letter-spacing:.06em}
+.sheet nav a:hover{color:var(--copper)}
+.sheet-foot{padding:0 clamp(16px,4vw,44px) 2rem;font:500 .8rem "JetBrains Mono",monospace;opacity:.6}
+
+/* hero */
+.hero{background:var(--ink);color:var(--paper);padding:0 clamp(16px,4vw,44px) clamp(26px,5vw,56px);
+  position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(90deg,rgba(210,105,58,.07) 0 1px,transparent 1px 46px);}
+.eyebrow{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  font:500 .72rem/1.4 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.12em;
+  padding:14px 0;border-bottom:1px solid rgba(246,239,226,.2);color:rgba(246,239,226,.72)}
+.eyebrow span:first-child::before{content:"";display:inline-block;width:8px;height:8px;background:var(--copper);margin-right:9px}
+.stage{position:relative;margin:clamp(10px,2vw,24px) 0 0;min-width:0}
+.stage h1{margin:0;font-size:min(25vw,300px);line-height:.9;color:var(--copper);
+  padding:clamp(8px,2vw,20px) 0}
+.stage canvas{display:block;width:100%;aspect-ratio:1.7;height:auto;visibility:hidden}
+.cover.ready h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
+.cover.ready canvas{visibility:visible;cursor:ew-resize;touch-action:pan-y}
+.hint{display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  font:500 .74rem/1.4 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.1em;
+  color:rgba(246,239,226,.66);margin-top:4px}
+.snip{font:500 .74rem/1 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.1em;
+  color:var(--ink);background:var(--copper);border:0;padding:.65rem .85rem;cursor:pointer}
+.snip:hover{background:var(--paper)}
+.snip[aria-pressed=true]{background:var(--paper)}
+.lede{font-size:clamp(1.15rem,2.6vw,1.7rem);line-height:1.3;margin:22px 0 0;max-width:24ch;
+  color:var(--paper)}
+.status{font:500 clamp(.78rem,1.6vw,1rem)/1.4 "JetBrains Mono",monospace;
+  display:flex;align-items:center;gap:10px;margin:26px 0 16px;text-transform:uppercase;letter-spacing:.06em}
+.status::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--copper);flex:none}
+.status.open::before{background:#7CCB7A}
+.call{display:inline-flex;align-items:center;justify-content:space-between;gap:30px;
+  text-decoration:none;background:var(--copper);color:var(--ink);
+  font-size:clamp(1.5rem,4vw,2.2rem);line-height:1;letter-spacing:.03em;
+  padding:.55em .7em;min-height:48px}
+.call:hover{background:var(--paper)}
+.call span{font-size:.9em}
+
+/* marquee */
+.strip{background:var(--paper);color:var(--ink);border-block:2px solid var(--ink);overflow:hidden;padding:12px 0}
+.strip-track{display:flex;gap:1.4rem;width:max-content;font-size:clamp(1.7rem,5vw,2.8rem);line-height:1;
+  animation:slide 28s linear infinite}
+.strip-track i{color:var(--copper);font-style:normal;font-size:.7em;align-self:center}
+.strip:hover .strip-track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* generic section */
+section{padding:clamp(48px,9vw,110px) clamp(16px,4vw,44px)}
+.num{font:500 .74rem/1.4 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.12em;margin-bottom:14px}
+.num::before{content:"";display:inline-block;width:24px;height:1px;background:currentColor;vertical-align:middle;margin-right:10px}
+h2{font-size:clamp(3.2rem,10vw,7.6rem);line-height:.88;margin:0;text-transform:uppercase}
+
+/* services */
+.split{display:grid;gap:36px}
+.note{font:italic 400 clamp(1.2rem,2.4vw,1.5rem)/1.25 "Newsreader",Georgia,serif;margin-top:20px;max-width:26ch}
+.cards{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.cards li{display:grid;grid-template-columns:3rem 1fr;gap:4px 12px;padding:22px 0;border-bottom:1px solid var(--stone)}
+.cards li span{font:500 .78rem/1.6 "JetBrains Mono",monospace;color:var(--copper-deep)}
+.cards h3{font-size:clamp(2rem,4.6vw,3rem);line-height:1;margin:0;text-transform:uppercase}
+.cards p{grid-column:2;max-width:44ch;color:#3d342b}
+.photo{margin:0;border-block:2px solid var(--ink);line-height:0}
+.photo img{display:block;width:100%;height:auto;max-height:74vh;object-fit:cover}
+
+/* week */
+.week{background:var(--cream)}
+.week-grid{display:grid;gap:36px}
+table{width:100%;border-collapse:collapse;margin-top:26px;font:500 clamp(.95rem,2vw,1.2rem)/1 "JetBrains Mono",monospace}
+th,td{padding:14px 0;border-bottom:1px solid var(--stone);text-align:left;vertical-align:baseline}
+tbody th{font:inherit;text-transform:uppercase;letter-spacing:.04em}
+td{text-align:right;white-space:nowrap}
+tr.shut td{color:var(--copper-deep)}
+tr.today th::after{content:"· today";color:var(--copper-deep);margin-left:8px;font-size:.72em;text-transform:uppercase}
+.week-aside p{margin-bottom:16px;max-width:38ch}
+.week-aside p:first-child{font-size:clamp(1.1rem,2.2vw,1.35rem);font-weight:600}
+.stamp{display:inline-block;margin:26px 0 0;padding:.3em .5em;border:3px solid var(--copper-deep);color:var(--copper-deep);
+  font:400 clamp(1.5rem,4vw,2.2rem)/.95 "Bebas Neue",sans-serif;text-transform:uppercase;letter-spacing:.06em;
+  transform:rotate(-7deg);opacity:0;transition:transform .45s cubic-bezier(.2,1.5,.4,1),opacity .25s}
+.stamp.on{opacity:.9;transform:rotate(-7deg) scale(1)}
+.stamp:not(.on){transform:rotate(-7deg) scale(1.6)}
+
+/* reviews band */
+.band{position:relative;isolation:isolate;color:var(--paper);padding:clamp(56px,10vw,120px) clamp(16px,4vw,44px)}
+.band img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.band::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(90deg,rgba(21,16,11,.92) 10%,rgba(21,16,11,.62) 70%)}
+.score{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:0 0 26px}
+.score b{font-size:clamp(3.4rem,9vw,6rem);line-height:.9;color:var(--copper)}
+.score span{font:500 .8rem/1.4 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.08em}
+blockquote{margin:0 0 8px;max-width:34ch;font:italic 400 clamp(1.35rem,3vw,2.1rem)/1.25 "Newsreader",Georgia,serif}
+.cite{font:500 .72rem/1.4 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.08em;opacity:.75;margin-bottom:26px}
+.band .small{max-width:42ch;margin-top:10px}
+
+/* find */
+.find-grid{display:grid;gap:30px}
+address{font-style:normal;font-size:clamp(1.15rem,2.4vw,1.4rem);line-height:1.4;margin:20px 0}
+.tel{font-size:clamp(1.6rem,5vw,2.4rem);margin-bottom:18px}
+.tel a{text-decoration:none;border-bottom:2px solid var(--copper)}
+.acc{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink);align-self:start}
+.acc li{padding:14px 0;border-bottom:1px solid var(--stone);font:500 .85rem/1.4 "JetBrains Mono",monospace;
+  text-transform:uppercase;letter-spacing:.05em;display:flex;gap:10px}
+.acc li::before{content:"✓";color:var(--copper-deep)}
+
+footer{background:var(--ink);color:var(--paper);padding:28px clamp(16px,4vw,44px) 40px;
+  font:500 .78rem/1.6 "JetBrains Mono",monospace}
+footer .small{opacity:.55;margin-top:8px}
+
+@media(min-width:760px){
+  .hero{padding-bottom:64px}
+  .stage canvas{aspect-ratio:3.1}
+  .lede{max-width:30ch}
+  .split{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:6vw;align-items:start}
+  .week-grid{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:6vw;align-items:start}
+  .find-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:6vw}
+  .band blockquote,.band .cite,.band .small,.band .score,.band .num{max-width:46ch}
+  .photo img{max-height:82vh}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .strip-track{animation:none;flex-wrap:wrap;width:auto;font-size:1.4rem}
+  .cover canvas{cursor:auto;touch-action:auto}
+  .stamp{transition:none}
+}
