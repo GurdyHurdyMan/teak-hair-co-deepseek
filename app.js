@@ -120,7 +120,7 @@
     }
     if (!runs.length) return false;
 
-    const want = W < 760 ? 430 : 1000;
+    const want = W < 760 ? 620 : 1500;
     const count = Math.min(runs.length, want);
     const step = runs.length / count;
     strands = [];
@@ -129,7 +129,7 @@
       const [rx, top, bottom] = runs[Math.floor(i * step)];
       const jitter = (rand() - 0.5) * step * 0.8;
       const x = rx + jitter;
-      const tail = H * (0.02 + Math.pow(rand(), 2) * (bottom > H * 0.8 ? 0.16 : 0.07));
+      const tail = H * (0.015 + Math.pow(rand(), 3) * (bottom > H * 0.8 ? 0.09 : 0.045));
       const len = (bottom - top) + tail;
       const shade = Math.min(SHADES - 1, Math.floor((0.55 + 0.45 * Math.sin(x / W * 11 + rand() * 2)) * SHADES * 0.62 + rand() * 1.4));
       const st = {
@@ -171,8 +171,8 @@
             st.vel[n] *= Math.pow(0.80, dt);
             st.off[n] += st.vel[n] * dt;
           }
-          const sway = still ? 0 : Math.sin(t + st.phase + u * 2.6) * seg * 0.55 * u * u;
-          const curve = Math.sin(st.phase + u * 4.2) * len * 0.035 * u;
+          const sway = still ? 0 : Math.sin(t + st.phase + u * 2.6) * seg * 0.34 * u * u;
+          const curve = Math.sin(st.phase + u * 3.4) * len * 0.018 * u;
           xs[n] = st.x + st.off[n] + sway + curve;
         }
         const y0 = st.top;
@@ -184,7 +184,7 @@
           if (n === N) path.quadraticCurveTo(xs[N], y0 + seg * N, xs[N], y0 + seg * N);
         }
       }
-      ctx.lineWidth = 1.05 + (SHADES - g) * 0.06;
+      ctx.lineWidth = 0.85 + (SHADES - g) * 0.045;
       ctx.strokeStyle = TONES[g];
       ctx.lineCap = 'round';
       ctx.stroke(path);
@@ -200,8 +200,8 @@
         const len = st.len * trim, seg = len / N;
         for (let n = 0; n <= N; n++) {
           const u = n / N;
-          const sway = still ? 0 : Math.sin(t + st.phase + u * 2.6) * seg * 0.55 * u * u;
-          xs[n] = st.x + st.off[n] + sway + Math.sin(st.phase + u * 4.2) * len * 0.035 * u;
+          const sway = still ? 0 : Math.sin(t + st.phase + u * 2.6) * seg * 0.34 * u * u;
+          xs[n] = st.x + st.off[n] + sway + Math.sin(st.phase + u * 3.4) * len * 0.018 * u;
         }
         path.moveTo(xs[0], st.top);
         path.lineTo(xs[1], st.top + seg);
@@ -210,7 +210,7 @@
           if (n === N) path.lineTo(xs[N], st.top + seg * N);
         }
       }
-      ctx.lineWidth = 0.55;
+      ctx.lineWidth = 0.45;
       ctx.strokeStyle = '#FFD9B8';
       ctx.stroke(path);
     }
