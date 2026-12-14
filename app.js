@@ -75,7 +75,7 @@
   const TONES = ['#F6B47C', '#EE9558', '#E17E43', '#CF6A33', '#B55426', '#943F1C', '#743014'];
 
   let W = 0, H = 0, dpr = 1, strands = [], groups, running = false, raf = 0, visible = true;
-  let ptr = null, lastT = 0, trim = 0, trimTarget = 0, built = false;
+  let ptr = null, lastT = 0, trim = 1, trimTarget = 1, built = false;
 
   const snipBtn = document.querySelector('.snip');
   const rand = (() => { let s = 1337; return () => (s = s * 48271 % 2147483647) / 2147483647; })();
@@ -262,9 +262,9 @@
   canvas.addEventListener('pointerleave', () => { ptr = null; });
 
   if (snipBtn) snipBtn.addEventListener('click', () => {
-    trimTarget = trimTarget ? 0 : 0.42;
-    snipBtn.setAttribute('aria-pressed', String(!!trimTarget));
-    snipBtn.textContent = trimTarget ? '↺ Grow' : '✂ Snip';
+    trimTarget = trimTarget === 1 ? 0.42 : 1;
+    snipBtn.setAttribute('aria-pressed', String(trimTarget !== 1));
+    snipBtn.textContent = trimTarget !== 1 ? '↺ Grow' : '✂ Snip';
     if (reduce.matches) { trim = trimTarget; draw(performance.now()); }
   });
 
